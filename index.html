@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LUXE Store — Premium Shopping</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f5f2; --card:#fff; --ink:#1f1f1f; --muted:#7a7a7a;
+    --gold:#b08d57; --line:#e7e2da; --radius:18px;
+    --shadow:0 10px 30px rgba(0,0,0,.06);
+    --shadow-hover:0 18px 45px rgba(0,0,0,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;letter-spacing:.2px}
+  a{text-decoration:none;color:inherit}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(247,245,242,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:1px}
+  .logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-actions{display:flex;gap:12px;align-items:center}
+  .icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:#fff;cursor:pointer;transition:.3s;position:relative;font-size:16px}
+  .icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .cart-count{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-weight:600}
+
+  .hero{max-width:1200px;margin:40px auto;padding:0 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero-text h1{font-size:48px;line-height:1.1;margin-bottom:18px}
+  .hero-text p{color:var(--muted);max-width:460px;margin-bottom:28px}
+  .btn{display:inline-block;padding:14px 30px;border-radius:40px;background:var(--ink);color:#fff;font-size:14px;letter-spacing:.4px;transition:.3s;border:1px solid var(--ink);cursor:pointer;font-weight:500;font-family:inherit}
+  .btn:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--ink);margin-left:10px}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+  .hero-img{border-radius:24px;overflow:hidden;height:440px;box-shadow:var(--shadow)}
+
+  .section{max-width:1200px;margin:70px auto;padding:0 20px}
+  .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}
+  .section-head h2{font-size:30px}
+  .section-head a{font-size:13px;color:var(--gold);letter-spacing:.5px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.35s;cursor:pointer;position:relative}
+  .card:hover{box-shadow:var(--shadow-hover);transform:translateY(-6px)}
+  .card-img{height:260px;overflow:hidden;background:#eee}
+  .card-img img{transition:transform .6s}
+  .card:hover .card-img img{transform:scale(1.06)}
+  .card-body{padding:16px 16px 20px}
+  .card-body h3{font-size:16px;font-family:'Inter',sans-serif;font-weight:500;margin-bottom:6px}
+  .price{color:var(--gold);font-weight:500;font-size:15px}
+  .tag{position:absolute;top:14px;left:14px;background:#fff;color:var(--ink);font-size:10px;letter-spacing:1px;padding:6px 12px;border-radius:30px;text-transform:uppercase;box-shadow:0 4px 10px rgba(0,0,0,.08);font-weight:500}
+
+  .detail-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:none;place-items:center;z-index:100;padding:20px}
+  .detail-overlay.active{display:grid}
+  .detail{background:#fff;border-radius:24px;max-width:900px;width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.2);animation:pop .35s ease;position:relative;max-height:95vh;overflow-y:auto}
+  @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+  .detail-img{height:480px;background:#f0f0f0}
+  .detail-info{padding:36px}
+  .detail-info .cat{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+  .detail-info h2{font-size:30px;margin:10px 0 14px}
+  .detail-info .price{font-size:22px;margin-bottom:18px}
+  .detail-info p{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .qty{display:flex;align-items:center;gap:14px;margin-bottom:22px;border:1px solid var(--line);border-radius:40px;width:fit-content;padding:6px 14px}
+  .qty button{background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted)}
+  .qty span{font-size:14px;min-width:20px;text-align:center}
+  .cod-badge{display:flex;align-items:center;gap:8px;font-size:13px;color:#388e3c;margin-bottom:22px;font-weight:500}
+  .close-btn{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:#fff;border:none;cursor:pointer;font-size:16px;box-shadow:var(--shadow);z-index:5}
+
+  .checkout-wrap{max-width:1050px;margin:60px auto;padding:0 20px;display:grid;grid-template-columns:1.4fr 1fr;gap:26px}
+  .panel{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .panel h3{font-size:22px;margin-bottom:20px}
+  .cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+  .cart-item:last-child{border-bottom:none}
+  .cart-thumb{width:64px;height:64px;border-radius:12px;overflow:hidden;background:#eee;flex-shrink:0}
+  .cart-item-info{flex:1}
+  .cart-item-info h4{font-size:14px;font-weight:500;margin-bottom:4px}
+  .cart-item-info small{color:var(--muted);font-size:12px}
+  .rm{color:#c62828;font-size:12px;cursor:pointer;background:none;border:none;padding:0;margin-top:4px;font-family:inherit}
+  .summary-row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:10px}
+  .summary-total{display:flex;justify-content:space-between;font-size:18px;font-weight:600;padding-top:14px;border-top:1px solid var(--line);margin-top:10px}
+
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;color:#666;margin-bottom:5px;font-weight:600}
+  .field input,.field textarea{width:100%;padding:11px;border:1px solid #d5d5d5;border-radius:8px;font-size:14px;font-family:inherit;outline:none;background:#fafafa}
+  .field input:focus,.field textarea:focus{border-color:var(--gold);background:#fff}
+
+  .cod-option{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--gold);border-radius:14px;background:#fdfaf5;margin:16px 0}
+  .cod-option input{accent-color:var(--gold);width:18px;height:18px}
+  .cod-option label{font-size:14px;font-weight:500;cursor:pointer}
+  .cod-option small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+  .full{width:100%;text-align:center}
+
+  footer{background:#1a1a1a;color:#cfcfcf;margin-top:80px;padding:46px 20px 26px;text-align:center}
+  footer .logo{color:#fff;margin-bottom:12px}
+  footer p{font-size:13px;color:#888}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#388e3c;color:#fff;padding:12px 24px;border-radius:40px;font-size:14px;font-weight:500;opacity:0;transition:.4s;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;gap:20px}
+    .hero-text h1{font-size:34px}
+    .hero-img{height:300px}
+    .detail{grid-template-columns:1fr}
+    .detail-img{height:280px}
+    .checkout-wrap{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .detail-info{padding:24px}
+    .section-head h2{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">LUXE<span>.</span></div>
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#products">Shop</a>
+      <a href="#checkout">Cart</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="scrollToCheckout()" title="Cart">
+        🛍️<span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Elevate Your Everyday Essentials</h1>
+    <p>Handpicked premium pieces — crafted for those who appreciate the finer details. Cash on Delivery available on every order.</p>
+    <a href="#products" class="btn">Explore Collection</a>
+    <a href="#checkout" class="btn btn-outline">Checkout</a>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=900" alt="Premium">
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-head">
+    <h2>Featured Products</h2>
+    <a href="#products">All Items</a>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<div class="detail-overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
+  <div class="detail">
+    <button class="close-btn" onclick="closeDetail()">✕</button>
+    <div class="detail-img"><img id="dImg" src="" alt=""></div>
+    <div class="detail-info">
+      <div class="cat" id="dCat">Premium</div>
+      <h2 id="dName">Product</h2>
+      <div class="price" id="dPrice">₹0</div>
+      <p id="dDesc">Crafted with premium materials, this piece combines timeless design with everyday comfort. Perfect for the modern lifestyle.</p>
+      <div class="qty">
+        <button onclick="changeQty(-1)">−</button>
+        <span id="qtyVal">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+      <div class="cod-badge">✓ Cash on Delivery Available</div>
+      <button class="btn full" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<section class="checkout-wrap" id="checkout">
+  <div class="panel">
+    <h3>Your Cart</h3>
+    <div id="cartList"></div>
+  </div>
+  <div class="panel">
+    <h3>Delivery Details</h3>
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" id="custName" placeholder="Aapka naam" />
+    </div>
+    <div class="field">
+      <label>Phone Number</label>
+      <input type="tel" id="custPhone" placeholder="10 digit mobile number" maxlength="10" />
+    </div>
+    <div class="field">
+      <label>Full Address</label>
+      <textarea id="custAddr" rows="2" placeholder="House, street, city, pincode"></textarea>
+    </div>
+
+    <div style="margin-top:18px">
+      <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+      <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+      <div class="summary-total"><span>Total</span><span id="total">₹0</span></div>
+    </div>
+
+    <div class="cod-option">
+      <input type="radio" id="cod" name="payment" checked>
+      <label for="cod">Cash on Delivery
+        <small>Pay in cash when your order arrives</small>
+      </label>
+    </div>
+
+    <button class="btn full" onclick="placeOrder()">Place COD Order</button>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px">🔒 Order details WhatsApp pe confirm honge</p>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">LUXE<span style="color:var(--gold)">.</span></div>
+  <p>Premium essentials · Cash on Delivery · Made in India</p>
+  <p style="margin-top:8px">© 2026 LUXE Store. All rights reserved.</p>
+</footer>
+
+<div class="toast" id="toast">Added to cart ✓</div>
+
+<script>
+  // ⚠️⚠️ APNA WHATSAPP NUMBER YAHAN DAALO (country code ke saath, bina + ke)
+  // Jaise: "919876543210"
+  const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+  const products = [
+    {id:1, name:"Ivory Linen Shirt", price:2499, cat:"Apparel", img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"},
+    {id:2, name:"Classic Leather Tote", price:4999, cat:"Accessories", img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"},
+    {id:3, name:"Minimal Gold Watch", price:8999, cat:"Watches", img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600"},
+    {id:4, name:"Cashmere Scarf", price:1899, cat:"Apparel", img:"https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600"},
+    {id:5, name:"Suede Loafers", price:6499, cat:"Footwear", img:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600"},
+    {id:6, name:"Ceramic Aroma Diffuser", price:1599, cat:"Home", img:"https://images.unsplash.com/photo-1602874801006-e26c5e9c3c1b?w=600"}
+  ];
+
+  let cart = [], currentProduct = null, qty = 1;
+
+  function renderProducts(){
+    document.getElementById('productGrid').innerHTML = products.map(p => `
+      <div class="card" onclick="openDetail(${p.id})">
+        <span class="tag">${p.cat}</span>
+        <div class="card-img"><img src="${p.img}" alt="${p.name}"></div>
+        <div class="card-body">
+          <h3>${p.name}</h3>
+          <div class="price">₹${p.price.toLocaleString('en-IN')}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openDetail(id){
+    currentProduct = products.find(p => p.id === id);
+    qty = 1;
+    document.getElementById('dImg').src = currentProduct.img;
+    document.getElementById('dName').textContent = currentProduct.name;
+    document.getElementById('dPrice').textContent = '₹' + currentProduct.price.toLocaleString('en-IN');
+    document.getElementById('dCat').textContent = currentProduct.cat + ' · Premium';
+    document.getElementById('qtyVal').textContent = qty;
+    document.getElementById('detailOverlay').classList.add('active');
+  }
+
+  function closeDetail(){ document.getElementById('detailOverlay').classList.remove('active'); }
+  function changeQty(d){ qty = Math.max(1, qty + d); document.getElementById('qtyVal').textContent = qty; }
+
+  function addToCart(){
+    const ex = cart.find(i => i.id === currentProduct.id);
+    if(ex) ex.qty += qty;
+    else cart.push({...currentProduct, qty});
+    closeDetail();
+    renderCart();
+    showToast('Added to cart ✓');
+  }
+
+  function removeItem(id){
+    cart = cart.filter(i => i.id !== id);
+    renderCart();
+  }
+
+  function renderCart(){
+    const list = document.getElementById('cartList');
+    if(cart.length === 0){
+      list.innerHTML = '<p style="color:var(--muted);font-size:14px;padding:10px 0">Cart khali hai. Kuch add karo.</p>';
+      document.getElementById('subtotal').textContent = '₹0';
+      document.getElementById('total').textContent = '₹0';
+      document.getElementById('cartCount').textContent = '0';
+      return;
+    }
+    list.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <div class="cart-thumb"><img src="${i.img}" alt=""></div>
+        <div class="cart-item-info">
+          <h4>${i.name}</h4>
+          <small>Qty: ${i.qty} × ₹${i.price.toLocaleString('en-IN')}</small>
+          <br><button class="rm" onclick="removeItem(${i.id})">Remove</button>
+        </div>
+        <div class="price">₹${(i.price * i.qty).toLocaleString('en-IN')}</div>
+      </div>
+    `).join('');
+    const sub = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    document.getElementById('subtotal').textContent = '₹' + sub.toLocaleString('en-IN');
+    document.getElementById('total').textContent = '₹' + sub.toLocaleString('en-IN');
+    document.getElementById('cartCount').textContent = cart.reduce((s,i)=>s+i.qty, 0);
+  }
+
+  function placeOrder(){
+    if(cart.length === 0){ showToast('Cart khali hai!', '#c62828'); return; }
+
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const addr = document.getElementById('custAddr').value.trim();
+
+    if(!name || !phone || !addr){
+      showToast('Naam, phone aur address bharo', '#c62828');
+      return;
+    }
+    if(phone.length !== 10){
+      showToast('Phone number 10 digit ka hona chahiye', '#c62828');
+      return;
+    }
+    if(WHATSAPP_NUMBER.includes('XXXX')){
+      showToast('Owner: WhatsApp number set nahi kiya!', '#c62828');
+      return;
+    }
+
+    const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+
+    let msg = '*🛒 NEW ORDER — LUXE Store*\\n\\n';
+    msg += '*Customer:* ' + name + '\\n';
+    msg += '*Phone:* ' + phone + '\\n';
+    msg += '*Address:* ' + addr + '\\n\\n';
+    msg += '*Items:*\\n';
+    cart.forEach(i => {
+      msg += '• ' + i.name + ' × ' + i.qty + ' = ₹' + (i.price * i.qty).toLocaleString('en-IN') + '\\n';
+    });
+    msg += '\\n*Total: ₹' + total.toLocaleString('en-IN') + '*\\n';
+    msg += '*Payment: Cash on Delivery* ✅\\n\\n';
+    msg += 'Please confirm my order.';
+
+    const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+
+    showToast('Order WhatsApp pe bhej rahe hain...', '#388e3c');
+    setTimeout(() => {
+      cart = [];
+      renderCart();
+      document.getElementById('custName').value = '';
+      document.getElementById('custPhone').value = '';
+      document.getElementById('custAddr').value = '';
+    }, 1500);
+  }
+
+  function showToast(msg, color){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.background = color || '#388e3c';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function scrollToCheckout(){
+    document.getElementById('checkout').scrollIntoView({behavior:'smooth'});
+  }
+
+  renderProducts();
+  renderCart();
+</script>
+</body>
+</html>
